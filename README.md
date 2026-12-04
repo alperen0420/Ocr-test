@@ -1,15 +1,12 @@
-Aşağıdaki Hugging Face veri setlerini indir ve resmi test setlerinden belirtilen sayıda örnek seç:
+Hazırlanan beş benchmark veri setini ve beraberindeki orijinal dokümantasyonları incele. Mevcut decision modellerinin tamamını, her benchmarkın kendi görev tanımına ve etiketlerine uygun şekilde değerlendir.
 
-- "kontext-security/ShellRisk-Bench": 500
-- "yannelli/cli-command-risk": 500
-- "MurrayTom/TS-Bench": 750
-- "dreadnode/scopejudge": 500
-- "tomngdev/shell-safety-v1.1": 500
+- Bütün modelleri aynı örnekler ve eşdeğer karar kriterleriyle test et.
+- Model mimarisine uygun inference yöntemini kullan; gereksiz reasoning veya açıklama üretimi isteme.
+- Ground truth ve cevabı ele veren metadata alanlarını model girdisine dahil etme.
+- Accuracy, Macro F1, sınıf bazlı Precision, Recall, F1 ve Confusion Matrix hesapla. Uygun benchmarklarda FNR, FPR ve Ordinal MAE; olasılık çıktısı mevcutsa Brier Score ve ECE hesapla.
+- Ortalama, P50 ve P95 inference süresini, throughput ve VRAM tüketimini ölç.
+- GPU kaynaklarını verimli kullanmak için uygun batch inference uygula.
+- %95 bootstrap güven aralıklarını hesapla.
+- Ham tahminleri, metrikleri ve model karşılaştırmalarını kaydet.
 
-Seed 42 ile mümkün olduğunca sınıf dengeli, tekrarsız ve kategori/kaynak çeşitliliğini koruyan örnekleme yap. Azınlık sınıfı yetersizse tamamını kullan. Resmi test seti yoksa bunu belgele.
-
-Her veri setini doğrudan inference ve değerlendirmeye hazır JSONL olarak kaydet. Her satırda "id", "input", "ground_truth", "metadata" alanları bulunsun. Model girdisine gerekli tüm komut, talimat, geçmiş ve ortam bağlamını eksiksiz dahil et; doğru etiketi veya cevabı ele veren alanları dahil etme.
-
-Her veri seti için README oluştur: görev tanımı, etiketlerin anlamları, karar kriterleri, model girdisi ve beklenen çıktı formatı, resmi değerlendirme protokolü, önerilen metrikler, orijinal ve örneklenmiş sınıf dağılımları, varsa ağırlıklandırma yöntemi ve veri setinin bilinen sınırlılıkları. Gerekli bilgileri orijinal dokümantasyondan doğrula.
-
-Tüm dosyaları doğrula ve internet erişimi, ek veri indirme veya veri ön işleme gerektirmeden kullanılabilecek şekilde teslim et.
+Veri setlerini ve ground truth etiketlerini değiştirme. İnternet erişimi gerektirmeden mevcut dosyalar üzerinden çalış. Komutları çalıştırma, yalnızca sınıflandır. Sonuçları benchmark bazında karşılaştırmalı tablolarla raporla; alt örneklem kullanımını, karşılaşılan sorunları ve değerlendirme sınırlılıklarını belirt.
